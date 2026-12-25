@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #050505;
+  --color-abyss: #0A0A0B;
+  --color-velvet: #111113;
+  --color-crypt: #1A191C;
+  --color-bone: #D8D5D8;
+  --color-ash: #A7A0A8;
+  --color-mist: #777078;
+  --color-burgundy: #5A1E2B;
+  --color-crimson-muted: #7C2B3C;
+  --color-silver: #C8C3CA;
+
+  --font-display: "Unbounded", sans-serif;
+  --font-sans: "Onest", sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #050505;
+    color: #D8D5D8;
+    font-family: "Onest", sans-serif;
+    overflow-x: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img {
+    -webkit-user-drag: none;
+    user-select: none;
+  }
+
+  input,
+  textarea {
+    user-select: text;
+    -webkit-user-select: text;
+  }
+
+  * {
+    border-color: rgba(216, 213, 216, 0.08);
+  }
+}
+
+.font-display {
+  font-family: "Unbounded", sans-serif;
+}
+
+.gothic-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(167, 160, 168, 0.24) transparent;
+}
+.gothic-scroll::-webkit-scrollbar {
+  width: 3px;
+}
+.gothic-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.gothic-scroll::-webkit-scrollbar-thumb {
+  background: rgba(167, 160, 168, 0.24);
+  border-radius: 9999px;
+}
+.gothic-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(216, 213, 216, 0.42);
+}
+
+.film-grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+  mix-blend-mode: overlay;
+  will-change: transform;
+  animation: grainShift 7s steps(8) infinite;
+}
+
+.paper-texture-layer {
+  background-image:
+    radial-gradient(rgba(216, 213, 216, 0.035) 1px, transparent 0),
+    radial-gradient(rgba(216, 213, 216, 0.02) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  12.5% { transform: translate(-2%, -1.5%); }
+  25% { transform: translate(1.5%, -2.5%); }
+  37.5% { transform: translate(-1.5%, 2%); }
+  50% { transform: translate(2%, 1.5%); }
+  62.5% { transform: translate(-2.5%, 1%); }
+  75% { transform: translate(1%, 2.5%); }
+  87.5% { transform: translate(2.5%, -1%); }
+}
+
+input[type="range"].gothic-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].gothic-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(216, 213, 216, 0.14);
+}
+input[type="range"].gothic-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -3.5px;
+  border-radius: 9999px;
+  background: #D8D5D8;
+  border: 1px solid #050505;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+input[type="range"].gothic-range:hover::-webkit-slider-thumb {
+  transform: scale(1.2);
+  background: #ffffff;
+}
+input[type="range"].gothic-range::-moz-range-track {
+  height: 2px;
+  background: rgba(216, 213, 216, 0.14);
+}
+input[type="range"].gothic-range::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background: #D8D5D8;
+  border: 1px solid #050505;
+}
+
+@keyframes webDriftSlow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(0.96);
+  }
+  50% {
+    transform: translate3d(2px, 1.5px, 0) scale(1.008);
+    filter: brightness(1.06);
+  }
+}
+
+@keyframes webDriftAlt {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: brightness(1.02);
+  }
+  50% {
+    transform: translate3d(-2px, 1.5px, 0) scale(1.006);
+    filter: brightness(0.92);
+  }
+}
+
+.web-drift-slow {
+  animation: webDriftSlow 16s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+.web-drift-alt {
+  animation: webDriftAlt 19s ease-in-out infinite;
+  will-change: transform, filter;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-grain-layer,
+  .web-drift-slow,
+  .web-drift-alt {
+    animation: none !important;
+  }
+}
